@@ -212,6 +212,32 @@ would mark an unshown record seen. The mechanics, the retry of a failing read wi
 gate and the blocked state, are the archetype's
 [`scheduler.md`](skills/project-onboarding/archetypes/user-synthesis/scheduler.md).
 
+### Sending a reactive run only what changed (optional capability)
+
+The gate decides **whether** a run happens. It does not decide **what the run is sent**, and a run that is
+sent every input each time grows with the folder: its cost follows the size of the whole, not the size of the
+change, and once the whole passes the budget every run is cut. A deployment may therefore scope a reactive
+run's inputs to the change. The rules, each of which the deployment's code holds:
+
+- **Keep a record of what was shown, per input.** One aggregate hash says that something moved, not what. The
+  record holds a token for each input a committed run showed a model.
+- **Write the record only after a successful write, and only with what the run showed.** An input the budget
+  left out, or that could not be read, stays out of the record, so a later run sends it. Never fill the record
+  from the gate's hash: that hash was consumed by runs that showed part of the inputs.
+- **Send what differs, and send a changed input before one the record has never held**, across every source
+  and not only inside each one, so a correction does not wait behind a backlog.
+- **Send the existing pages the change touches, and refuse a write to a page that was not sent.** A model
+  that cannot see a page cannot merge into it; the write guard is what turns "not shown" into "not changed".
+  Name the pages that were not sent, so the model does not read a short list as a small vault.
+- **An input has gone only on positive proof.** A source that could not be walked this run, or that is not
+  among this run's sources, proves nothing; a listing that came back empty proves nothing. Only the file
+  system saying the file is not there does.
+- **The record belongs to the output it was written for.** When the output moves, every input is sent again.
+- **The periodic twin is still sent the whole.** It is what finds a claim that rests on an input that did not
+  change.
+
+A deployment without this sends every input, as before.
+
 ## Fail loud, never silent
 
 A blocked, denied, stale, or missing read is a **named state**, never a benign empty default. An
@@ -399,6 +425,33 @@ detail — any AI-OS deployment reproduces the defect unless the spec requires t
 This closes the loop the gate opened: the gate decides whether to spend a model call; the ledger
 decides whether a *finding* is new. Together they are why a healthy folder is both cheap and quiet —
 nothing runs when nothing changed, and nothing is surfaced twice.
+
+### Reporting levels (a deployment-set policy)
+
+The lifecycle above says what is raised. A deployment may also set **where each notification goes**. The
+default is unchanged: a deployment that sets no policy surfaces items as before. A deployment that sets one
+uses three levels, and each level holds less than the one before it:
+
+- **The log holds every notification.** A run's summary, an item that was recorded and not queued, and an
+  item that was held back are all rows in it, each with the reason it went no further. The log is for
+  debugging, for checking a policy against past runs, and for another agent to read; give it one read-only
+  query.
+- **The surface a person reads holds only what a person can act on**, and the system's own health. An
+  observation, a run summary and a "told, not asked" notice stay in the log.
+- **An interrupting channel carries only a named event**: a short closed list the deployment sets, such as a
+  system error or a document the run could not place. The deployment's code sets the event, from a fact it can
+  prove (three failed runs in a row, a document still in the inbox after a run that finished). A model never
+  sets an event that is sent, and no priority value makes a notification interrupt.
+
+Two rules make the policy hold, and both are enforcement, so they live in the deployment's code:
+
+- **The gate on a model's items is code.** *An observation is a wiki write, not an alert* is a rule a prompt
+  states and a model sometimes breaks. A deployment that wants no questions classifies each `needs_a_look`
+  item in code and queues only one that names a physical act; every other item is written on its page and
+  counted in the run's summary. An item the code raises itself, from a fact it proved, is not gated.
+- **A new event starts below the interrupting channel.** A deployment that adds an event a model can name
+  (a milestone: the end of a piece of work, or a large change of direction) shows it on the surface for a
+  trial period and reads the log before it lets the event interrupt anyone.
 
 ## Tiers and identities
 

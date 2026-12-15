@@ -4,6 +4,27 @@ Releases are semver tags (`vMAJOR.MINOR.PATCH`); what counts as a breaking chang
 the versioned interface in [`AGENTS.md`](AGENTS.md). Consumers pin a tag and advance it
 deliberately.
 
+## v15.15.0 (2026-12-15)
+
+A **MINOR**: two optional, deployment-set policies in the ai-os method. Both were built and run in the
+reference deployment first.
+
+- **Reporting levels.** `ARCHITECTURE.md` gains *Reporting levels* under the raised-item lifecycle. A deployment
+  may send every notification to a log, show a person only what they can act on, and interrupt only for a named
+  event that its code set from a fact it proved. A model never sets an event that is sent. The gate on a
+  model's `needs_a_look` items is code: only an item that names a physical act is queued, and the rest are
+  written on the page and counted. A new event, such as a milestone, is shown for a trial period before it may
+  interrupt. The default is unchanged: a deployment that sets no policy surfaces items as before.
+- **A reactive run sent only what changed.** `ARCHITECTURE.md` gains an optional capability under the gate, and
+  the `user-synthesis` README points to it. A deployment may keep a record of each input a committed run
+  showed, send a reactive run the inputs that differ and the existing pages they touch, and refuse a write to a
+  page that was not sent. The record is written only after a successful write, an input has gone only on
+  positive proof, and the periodic twin is still sent the whole. Seen in the reference deployment, where every
+  reactive synthesis was sent about 480,000 characters and was cut at its budget each time.
+
+No skill name, description, archetype layout, job or prompt placeholder changes, and no prompt template
+changes. All three direction manifests bump to 15.15.0.
+
 ## v15.14.0 (2026-11-27)
 
 A **MINOR**: `wiki-maintenance` keeps one deadline entry per event (#197).
