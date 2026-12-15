@@ -30,6 +30,11 @@ file-ingest. Two jobs, named for what they do (a job's `id` equals its `mode`):
   themes, cross-project connections, a navigable index, every claim traceable to a source page.
   It also suggests cross-project migrations for the owner to make by hand (below).
 
+A deployment may send a reactive `synthesise` only the source pages that changed since the last run that
+showed them, and the Knowledge pages that name one. The rules are in
+[`ARCHITECTURE.md`](../../../../ARCHITECTURE.md#sending-a-reactive-run-only-what-changed-optional-capability).
+The `reconcile` twin is still sent every page.
+
 ## Write contract
 
 The user vault is the **type-1 skeleton** (see *The type-1 user vault* in `ARCHITECTURE.md`): a single
