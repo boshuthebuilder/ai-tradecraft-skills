@@ -744,6 +744,64 @@ does is edit the wiki to match a fact the owner has only said. That fact goes to
 capture surface as an owner confirmation record, and ingest folds it in from there, so the wiki never
 carries a fact the folder lacks.
 
+## A visiting agent — working in a maintained folder between the scheduled passes
+
+An agent the owner brings into a maintained folder for one task is a **visiting agent**: a chat
+assistant, a coding agent, an automation that drops a file. It is not the deployment's job and holds
+none of the job's guards, so it follows the short rules below. The scheduled passes then pick its work
+up as they would the owner's own. These rules are for a folder a deployment keeps on a schedule; in a
+hand-kept wiki with no scheduled passes, the agent doing the work is the maintainer and follows
+[the core loop](#processing-an-incoming-item--the-core-loop).
+
+**Read first.** Read the folder's rulebook, if it has one, and the wiki's Schema page before you write.
+They name the wiki folder, the inbox, the system-owned names and the layout. Where they differ from this
+skill, they win for that folder.
+
+**To add a file:**
+
+- Put it where the rulebook and the folder's own layout say it belongs, only when the match is plain
+  and the folder exists. In every other case put it in the inbox. Ingest files what is in the inbox.
+- Keep the file as it arrived: its bytes and, unless the owner asks, its name. Never overwrite a file
+  that is there; a second copy of the same bytes is a duplicate, so do not add it.
+- Do not move, rename or delete the owner's documents on your own judgement. The owner may do all of
+  these, and you may do them when the owner asks for that change in plain words.
+- Do not create a top-level folder, and do not write in a system-owned folder other than the inbox
+  (the settings folder, the audit pair, the editor setup, the wiki's derived pages).
+- Leave the wiki alone after you add a file. The next ingest reads the file and updates the pages it
+  touches; a second hand on the same pages makes two versions of one fact.
+
+**To change the wiki, only when the owner asks for that change:**
+
+- Change the page that owns the fact, in the section the Schema gives it, and keep the page's contract
+  and its professional. Do not add a page type or a section the Schema does not declare; a layout
+  change is a Schema change ([the rename protocol](#renaming-a-page-or-folder--the-rename-protocol)).
+- Every fact you write rests on a file in the folder and cites it, as an ingest's does
+  ([page anatomy and evidence](#page-anatomy-and-evidence)). Read the file; never write from memory or
+  from another page.
+- **A fact the owner only says has one route.** Give it to the deployment's capture surface, which
+  writes an owner confirmation record beside the documents it settles
+  ([the shape of a folder](#the-shape-of-a-folder)). Where you cannot reach that surface, tell the
+  owner the fact is not recorded and how to record it. Never write the record file yourself, and never
+  put the fact on a page with nothing in the folder behind it: the next reconcile brings the page back
+  to the files.
+- Never edit by hand a page the Schema marks `derived` (a roll-up), an old Log entry, or a page's
+  machine-read frontmatter keys ([canonical frontmatter](#canonical-frontmatter--the-keys-the-deterministic-sweeps-read)).
+- Read the page again just before you write it, change one page at a time, and write the whole page
+  in one step. A scheduled pass may run at any minute; where the deployment gives a lock or a pause,
+  hold it for the edit, and where it does not, a small edit made on a fresh read is the protection.
+- Leave no sibling beside the page: no draft, no backup copy, no `.proposed.md`. The deployment's own
+  record of what it wrote decides how its next pass treats your edit, as it does for the owner's.
+- **Log it, and name yourself.** Append one dated line to the Log in its usual form, and say in it
+  that a visiting agent made the change and at whose request:
+  `## [YYYY-MM-DD] edit | <page>: <what changed> (visiting agent, at the owner's request)`.
+
+**With no access to the folder,** do neither. Hand the owner the file to drop in the inbox, or the
+exact words to give the capture surface.
+
+**Stop and say so** when the rulebook or the Schema cannot be read, when the page you were asked to
+change does not exist, or when the change needs a document the folder does not hold. A named gap is
+worth more than a confident edit.
+
 ## Rules that keep it safe
 
 - **Never overwrite a human edit.** A maintained wiki keeps a record (e.g. a file-hash log) of every page

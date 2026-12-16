@@ -4,6 +4,22 @@ Releases are semver tags (`vMAJOR.MINOR.PATCH`); what counts as a breaking chang
 the versioned interface in [`AGENTS.md`](AGENTS.md). Consumers pin a tag and advance it
 deliberately.
 
+## v15.16.0 (2026-12-16)
+
+A **MINOR**: `wiki-maintenance` gains a section for a visiting agent.
+
+- **A visiting agent.** An agent the owner brings into a maintained folder for one task (a chat assistant, a
+  coding agent, an automation that drops a file) had no single instruction. The new section *A visiting agent*
+  gives it one: read the rulebook and the Schema first; add a file where the layout plainly puts it, or in the
+  inbox, and then leave the wiki to the next ingest; change a page only at the owner's request, from a file in
+  the folder, one page at a time on a fresh read; send a fact the owner only says to the capture surface, never
+  to a page; leave no sibling copy; and append a Log line that names the visiting agent. With no access to the
+  folder, it hands the file or the words to the owner.
+
+The section restates no rule: it points to the folder shape, page anatomy, canonical frontmatter and the rename
+protocol. No skill name, description, archetype layout, job or prompt placeholder changes, and no prompt
+template changes. All three direction manifests bump to 15.16.0.
+
 ## v15.15.0 (2026-12-15)
 
 A **MINOR**: two optional, deployment-set policies in the ai-os method. Both were built and run in the
