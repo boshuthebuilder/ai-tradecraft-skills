@@ -4,6 +4,26 @@ Releases are semver tags (`vMAJOR.MINOR.PATCH`); what counts as a breaking chang
 the versioned interface in [`AGENTS.md`](AGENTS.md). Consumers pin a tag and advance it
 deliberately.
 
+## v15.16.0 (2026-12-16)
+
+A **MINOR**: `wiki-maintenance` gains a section for a visiting agent.
+
+- **A visiting agent.** An agent the owner brings into a maintained folder for one task (a chat assistant, a
+  coding agent, an automation that drops a file) had no single instruction. The new section *A visiting agent*
+  gives it one, for a project folder a deployment keeps on a schedule: read the rulebook and the Schema first,
+  and edit neither; stay inside the project and out of the system-owned folders, the excluded paths and the
+  owner confirmation records; add a file where the layout plainly puts it, or in the inbox, and leave the wiki
+  to the next ingest unless the owner asked for a page edit too; change a page only at the owner's request,
+  from a file in the folder, on a fresh read, keeping `last-updated`, the source keys and a forward date true
+  to the edit; send a fact the owner only says to the capture surface; leave no sibling copy; append a Log line
+  that names the visiting agent; and tell the owner what the edit costs (the deployment treats it as a human
+  edit, a recorded review verdict no longer covers the page, a raised item stays open). In a user vault a
+  visiting agent reads only. With no access to the folder, it hands the file or the words to the owner.
+
+The section adds no rule about how a wiki is kept. It names the existing rules a visitor meets and points to
+their homes. No skill name, description, archetype layout, job or prompt placeholder changes, and no prompt
+template changes. All three direction manifests bump to 15.16.0.
+
 ## v15.15.0 (2026-12-15)
 
 A **MINOR**: two optional, deployment-set policies in the ai-os method. Both were built and run in the
