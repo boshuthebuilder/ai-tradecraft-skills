@@ -782,7 +782,9 @@ top-level folder. Never edit, rename, move or delete an owner confirmation recor
   one of these in plain words, do it, and tell the owner which pages cite the old path, so a citation
   the next pass does not repair is not a surprise.
 - Then leave the wiki to the next ingest, which reads the file and updates the pages it touches. Edit
-  a page yourself only when the owner asked for that edit as well, by the rules below.
+  a page yourself only when the owner asked for that edit as well, by the rules below, and only when
+  the file is in its final place: a page must not cite an inbox path, which ingest changes when it
+  files the item.
 
 **To change a page, only when the owner asks for that change:**
 
@@ -794,7 +796,7 @@ top-level folder. Never edit, rename, move or delete an owner confirmation recor
   gives it, and keep the page's contract, as an ingest does
   ([page anatomy and evidence](#page-anatomy-and-evidence)). Read the file itself. Do not add a page
   type or a section the Schema does not declare.
-- **Keep the frontmatter true to the edit, and change no other key.** Set `last-updated`, add the file
+- **Keep the frontmatter true to the edit, and change no other key.** Set `last-updated` (replacing a legacy `updated:`), add the file
   to `source` or `sources`, and record a forward date the file carries, in the
   [canonical](#canonical-frontmatter--the-keys-the-deterministic-sweeps-read) form. Leave
   `provenance`, `status`, `kind`, `professional` and `entities` as they are.
@@ -814,9 +816,10 @@ top-level folder. Never edit, rename, move or delete an owner confirmation recor
   `## [YYYY-MM-DD] edit | <page>: <what changed> (visiting agent, at the owner's request)`.
 
 **Tell the owner what the edit costs.** To the deployment your edit is a human edit: its record of
-what it wrote no longer matches the page, so its next pass on that page proposes its change beside
+what it wrote no longer matches the page, so its next pass on that page treats it as the folder's
+rulebook says it treats a human edit. Unless the rulebook says otherwise, it proposes its change beside
 the page for the owner to accept, where it would have written it (*Never overwrite a human edit*,
-below). A review verdict recorded for that version of the page no longer covers it. An item the
+below). The Log line is an edit to the Log page in the same way. A review verdict recorded for that version of the page no longer covers it. An item the
 deployment has raised stays open until its own pass sees the change. Say these three things in your
 answer, in a sentence each, so the owner is not surprised by them later.
 
