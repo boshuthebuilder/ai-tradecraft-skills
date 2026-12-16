@@ -747,53 +747,78 @@ carries a fact the folder lacks.
 ## A visiting agent — working in a maintained folder between the scheduled passes
 
 An agent the owner brings into a maintained folder for one task is a **visiting agent**: a chat
-assistant, a coding agent, an automation that drops a file. It is not the deployment's job and holds
-none of the job's guards, so it follows the short rules below. The scheduled passes then pick its work
-up as they would the owner's own. These rules are for a folder a deployment keeps on a schedule; in a
-hand-kept wiki with no scheduled passes, the agent doing the work is the maintainer and follows
-[the core loop](#processing-an-incoming-item--the-core-loop).
+assistant, a coding agent, an automation that drops a file. It is not the deployment's job. The guards
+a job runs under are the deployment's code ([the three layers](../../ARCHITECTURE.md#the-three-layers-of-a-job)),
+and a visiting agent has none of them, so everything below is a convention it keeps by care. This section
+adds no rule about how a wiki is kept: it says which of this skill's rules a visitor meets, in the order
+it meets them, and what its edit costs the deployment.
+
+**Scope.** These rules are for a project folder a deployment keeps on a schedule. In a hand-kept wiki
+with no scheduled passes, the agent doing the work is the maintainer and follows
+[the core loop](#processing-an-incoming-item--the-core-loop). In a user vault a visiting agent reads
+only: the synthesis writes its pages from other wikis, so a visitor has no file to write from, and the
+owner's idea goes to the deployment's capture surface.
 
 **Read first.** Read the folder's rulebook, if it has one, and the wiki's Schema page before you write.
-They name the wiki folder, the inbox, the system-owned names and the layout. Where they differ from this
-skill, they win for that folder.
+They name the wiki folder, the inbox, the system-owned names, the paths the owner excludes and the
+layout. Where they differ from this skill, they win for that folder. Do not edit either one: a change
+to the Schema or the rulebook is the owner's, through the deployment
+([the rename protocol](#renaming-a-page-or-folder--the-rename-protocol)).
+
+**Stay inside the project, and outside what is not yours.** Work in this project's folder only
+(*A project files within itself*, below). Do not read into a page, cite or move a path the rulebook
+excludes or a folder a migration staged. Do not write in a system-owned folder other than the inbox:
+the settings folder, the audit folder and its acceptance records, the editor setup. Do not create a
+top-level folder. Never edit, rename, move or delete an owner confirmation record
+([the shape of a folder](#the-shape-of-a-folder)).
 
 **To add a file:**
 
 - Put it where the rulebook and the folder's own layout say it belongs, only when the match is plain
-  and the folder exists. In every other case put it in the inbox. Ingest files what is in the inbox.
-- Keep the file as it arrived: its bytes and, unless the owner asks, its name. Never overwrite a file
-  that is there; a second copy of the same bytes is a duplicate, so do not add it.
-- Do not move, rename or delete the owner's documents on your own judgement. The owner may do all of
-  these, and you may do them when the owner asks for that change in plain words.
-- Do not create a top-level folder, and do not write in a system-owned folder other than the inbox
-  (the settings folder, the audit pair, the editor setup, the wiki's derived pages).
-- Leave the wiki alone after you add a file. The next ingest reads the file and updates the pages it
-  touches; a second hand on the same pages makes two versions of one fact.
+  and the folder exists. In every other case put it in the inbox, where ingest names and files it.
+- Keep its bytes as they arrived. Never overwrite a file that is there, and do not add a second copy
+  of bytes the folder already holds.
+- Do not move, rename or delete the owner's documents on your own judgement. When the owner asks for
+  one of these in plain words, do it, and tell the owner which pages cite the old path, so a citation
+  the next pass does not repair is not a surprise.
+- Then leave the wiki to the next ingest, which reads the file and updates the pages it touches. Edit
+  a page yourself only when the owner asked for that edit as well, by the rules below.
 
-**To change the wiki, only when the owner asks for that change:**
+**To change a page, only when the owner asks for that change:**
 
-- Change the page that owns the fact, in the section the Schema gives it, and keep the page's contract
-  and its professional. Do not add a page type or a section the Schema does not declare; a layout
-  change is a Schema change ([the rename protocol](#renaming-a-page-or-folder--the-rename-protocol)).
-- Every fact you write rests on a file in the folder and cites it, as an ingest's does
-  ([page anatomy and evidence](#page-anatomy-and-evidence)). Read the file; never write from memory or
-  from another page.
-- **A fact the owner only says has one route.** Give it to the deployment's capture surface, which
-  writes an owner confirmation record beside the documents it settles
-  ([the shape of a folder](#the-shape-of-a-folder)). Where you cannot reach that surface, tell the
-  owner the fact is not recorded and how to record it. Never write the record file yourself, and never
-  put the fact on a page with nothing in the folder behind it: the next reconcile brings the page back
-  to the files.
-- Never edit by hand a page the Schema marks `derived` (a roll-up), an old Log entry, or a page's
-  machine-read frontmatter keys ([canonical frontmatter](#canonical-frontmatter--the-keys-the-deterministic-sweeps-read)).
-- Read the page again just before you write it, change one page at a time, and write the whole page
-  in one step. A scheduled pass may run at any minute; where the deployment gives a lock or a pause,
-  hold it for the edit, and where it does not, a small edit made on a fresh read is the protection.
-- Leave no sibling beside the page: no draft, no backup copy, no `.proposed.md`. The deployment's own
-  record of what it wrote decides how its next pass treats your edit, as it does for the owner's.
+- **Check the page is yours to edit.** Do not edit a page the Schema marks `derived` as a roll-up, a
+  page the deployment renders ([deterministic rendering](#deterministic-rendering-optional-profile)),
+  an old Log entry, or a `manual` or `calendar` block (*Provenance always*, below). If a `.proposed.md`
+  sibling waits beside the page, stop and tell the owner: a change is already waiting for their answer.
+- **Write from a file in the folder.** Change the page that owns the fact, in the section the Schema
+  gives it, and keep the page's contract, as an ingest does
+  ([page anatomy and evidence](#page-anatomy-and-evidence)). Read the file itself. Do not add a page
+  type or a section the Schema does not declare.
+- **Keep the frontmatter true to the edit, and change no other key.** Set `last-updated`, add the file
+  to `source` or `sources`, and record a forward date the file carries, in the
+  [canonical](#canonical-frontmatter--the-keys-the-deterministic-sweeps-read) form. Leave
+  `provenance`, `status`, `kind`, `professional` and `entities` as they are.
+- **A fact the owner only says goes to the capture surface, not to a page by your hand.** The surface
+  decides its home: an owner confirmation record beside the documents it settles, or a `manual` note
+  where no folder fits ([the shape of a folder](#the-shape-of-a-folder)). Where you cannot reach the
+  surface, tell the owner the fact is not recorded and how to record it. Never write the record file
+  yourself.
+- **Read the page again just before you write it, and write the whole page in one step.** A scheduled
+  pass may run at any minute. Where the deployment gives a lock or a pause, hold it for the edit. Where
+  it gives none, a fresh read makes the window small and does not close it: if the page is not as you
+  read it, stop and read again.
+- **Leave no sibling beside the page:** no draft, no backup copy, and no `.proposed.md`, which is the
+  deployment's to write (*Transient artefacts don't linger*, below).
 - **Log it, and name yourself.** Append one dated line to the Log in its usual form, and say in it
   that a visiting agent made the change and at whose request:
   `## [YYYY-MM-DD] edit | <page>: <what changed> (visiting agent, at the owner's request)`.
+
+**Tell the owner what the edit costs.** To the deployment your edit is a human edit: its record of
+what it wrote no longer matches the page, so its next pass on that page proposes its change beside
+the page for the owner to accept, where it would have written it (*Never overwrite a human edit*,
+below). A review verdict recorded for that version of the page no longer covers it. An item the
+deployment has raised stays open until its own pass sees the change. Say these three things in your
+answer, in a sentence each, so the owner is not surprised by them later.
 
 **With no access to the folder,** do neither. Hand the owner the file to drop in the inbox, or the
 exact words to give the capture surface.
