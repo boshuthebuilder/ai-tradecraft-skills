@@ -77,6 +77,10 @@ contract change.
 
 ## Release protocol
 
+An agent carries a reviewed change through steps 1 to 4 without waiting for the maintainer: an independent review
+of the head commit has passed, and the `lint` workflow is green on that commit, and again on the merged commit before it is tagged. Step 5 needs a person's own
+agents, so the release note says when it has not been done. A released tag is never moved.
+
 1. Land the change on `main` via PR.
 2. Move the `CHANGELOG.md` *Unreleased* entries under a new `vX.Y.Z` heading (date it), in the
    same PR or a follow-up commit.
